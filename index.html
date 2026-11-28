@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naukri Campus Clone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+nav{display:flex;gap:12px;flex-wrap:wrap;background:#fff;padding:12px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
+nav a{padding:8px 14px;border-radius:20px;background:#f3f4f6;text-decoration:none;color:#222;font-size:13px;cursor:pointer;font-weight:600}
+nav a.active{background:#275df5;color:#fff}
+.search-bar{padding:12px;display:flex;gap:8px;background:#fafafa}
+.search-bar input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:8px}
+.search-bar button{padding:10px 18px;background:#275df5;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.page{padding:16px;display:none}
+.page.active{display:block}
+.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px;color:#fff}
+.Applied{background:#22c55e}.Interview{background:#f59e0b}.Offer{background:#275df5}
+.progress{width:60px;height:60px;border:4px solid #eee;border-top:4px solid #ff9a00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.grid button{padding:12px;background:#fff;border:1px solid #eee;border-radius:10px;cursor:pointer;text-align:left;font-weight:600}
+.grid button:hover{background:#275df5;color:#fff}
+.job-card{display:flex;justify-content:space-between;align-items:center;border:1px solid #eee;padding:12px;border-radius:10px;margin-bottom:8px;background:#fff}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.btn{padding:10px 16px;background:#275df5;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+  <a onclick="showPage('findjobs')" id="nav-findjobs">Find Jobs</a>
+  <a onclick="showPage('categories')" id="nav-categories">Browse Categories</a>
+  <a onclick="showPage('companies')" id="nav-companies">Companies</a>
+  <a onclick="showPage('salaries')" id="nav-salaries">Browse Salaries</a>
+  <a onclick="showPage('resume')" id="nav-resume">Resume Builder</a>
+  <a onclick="showPage('career')" id="nav-career">Career Advice</a>
+  <a onclick="showPage('login')" id="nav-login">Login</a>
+  <a onclick="showPage('register')" id="nav-register">Register</a>
+  <a onclick="showPage('contact')" id="nav-contact">Contact Us</a>
+</nav>
+
+<div class="search-bar">
+  <input id="globalSearch" placeholder="Search jobs - ex: IT, Java, Chennai" onkeyup="globalSearch()">
+  <button onclick="showPage('findjobs')">Search</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="card" style="display:flex;gap:16px;align-items:center">
+    <div class="progress">74%</div>
+    <div>
+      <b>Your profile</b><br><small>Updated 42d ago<br>4 pending actions</small>
+    </div>
+    <div style="margin-left:auto;text-align:right"><b>34</b><br><small>Jobs Viewed - Last 7 days</small></div>
+  </div>
+
+  <div class="card">
+    <b>Boost 10% ↑</b><p>Help recruiters know your value</p>
+    <button class="btn" style="margin-top:8px" onclick="showPage('resume')">Add education</button>
+  </div>
+
+  <h3 style="margin:12px 0">Just a few minutes to master essential skills</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="card"><b>Data Structures & Algorithms</b><br><small>Problem Solving | Algorithms</small><br><br>
+      <button class="btn" onclick="startQuiz('DSA')">Start now</button>
+      <a onclick="startQuiz('DSA')" style="margin-left:8px;cursor:pointer">View details</a><br><small>+60.4K have started</small>
+    </div>
+    <div class="card"><b>Aptitude & Reasoning</b><br><small>Quantitative | Logical</small><br><br>
+      <button class="btn" onclick="startQuiz('Aptitude')">Start now</button>
+    </div>
+  </div>
+
+  <h3 style="margin:16px 0 8px">Add Your Job (Your Tracker)</h3>
+  <div class="card">
+    <input id="company" placeholder="Company - ex: TCS">
+    <input id="role" placeholder="Role - ex: IT & Software / BPO">
+    <select id="status"><option>Applied</option><option>Interview</option><option>Offer</option></select>
+    <button class="btn" onclick="addJob()">+ Add Job</button>
+  </div>
+  <div id="jobListHome"></div>
+</div>
+
+<!-- FIND JOBS -->
+<div id="findjobs" class="page"><h2>Find Jobs</h2><div id="jobList"></div></div>
+
+<!-- CATEGORIES -->
+<div id="categories" class="page">
+  <h2>All Naukri Options (Original)</h2>
+  <div class="grid" style="margin-top:12px">
+    <button onclick="filterCat('IT')">IT & Software</button>
+    <button onclick="filterCat('BPO')">BPO / Call Center</button>
+    <button onclick="filterCat('Data Entry')">Data Entry</button>
+    <button onclick="filterCat('Back Office')">Back Office</button>
+    <button onclick="filterCat('Featured')">Featured Jobs</button>
+    <button onclick="filterCat('Sponsored')">Sponsored Jobs</button>
+    <button onclick="filterCat('Recruiter')">Recruiter Subscription</button>
+    <button onclick="filterCat('Resume DB')">Resume DB Access</button>
+    <button onclick="filterCat('Company Branding')">Company Branding</button>
+    <button onclick="filterCat('Resume Writing')">Resume Writing</button>
+    <button onclick="filterCat('Featured Companies')">Featured Companies</button>
+  </div>
+</div>
+
+<div id="companies" class="page"><h2>Companies</h2><div class="card">TCS, Infosys, Wipro, Zoho, HCL - <br><small>Click any company to filter jobs</small></div><div class="grid"><button onclick="filterCat('TCS')">TCS</button><button onclick="filterCat('Infosys')">Infosys</button><button onclick="filterCat('Zoho')">Zoho</button></div></div>
+<div id="salaries" class="page"><h2>Browse Salaries</h2><div class="card">IT & Software: ₹3.5 - 12 LPA<br>BPO: ₹1.8 - 4 LPA<br>Data Entry: ₹1.5 - 3 LPA</div></div>
+<div id="resume" class="page"><h2>Resume Builder</h2><div class="card"><input id="rName" placeholder="Full Name"><input id="rEdu" placeholder="Education"><textarea id="rSkills" placeholder="Skills"></textarea><button class="btn" onclick="buildResume()">Generate Resume</button><div id="resumeOut" style="margin-top:12px"></div></div></div>
+<div id="career" class="page"><h2>Career Advice</h2><div class="card"><b>How to crack DSA?</b><p>Practice daily 2 problems...</p></div><div class="card"><b>Resume Tips</b><p>Add projects, keep 1 page...</p></div></div>
+<div id="login" class="page"><h2>Login</h2><div class="card"><input id="lEmail" placeholder="Email"><input id="lPass" type="password" placeholder="Password"><button class="btn" onclick="login()">Login</button><p id="loginMsg"></p></div></div>
+<div id="register" class="page"><h2>Register</h2><div class="card"><input id="regName" placeholder="Name"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><button class="btn" onclick="register()">Register</button><p id="regMsg"></p></div></div>
+<div id="contact" class="page"><h2>Contact Us</h2><div class="card"><input placeholder="Your Name"><input placeholder="Email"><textarea placeholder="Message"></textarea><button class="btn" onclick="alert('Message sent da bro!')">Send</button></div></div>
+
+<script>
+let jobs = JSON.parse(localStorage.getItem("jobs") || "[]");
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-'+id)?.classList.add('active');
+  if(id==='findjobs') showJobs();
+  window.scrollTo(0,0);
+}
+function addJob(){
+  let c=document.getElementById('company').value.trim(), r=document.getElementById('role').value.trim(), s=document.getElementById('status').value;
+  if(!c||!r) return alert("Company & Role fill pannu bro!");
+  jobs.push({company:c,role:r,status:s}); localStorage.setItem("jobs",JSON.stringify(jobs));
+  document.getElementById('company').value=""; document.getElementById('role').value=""; showJobs();
+}
+function deleteJob(i){ if(confirm("Delete pannidava?")){ jobs.splice(i,1); localStorage.setItem("jobs",JSON.stringify(jobs)); showJobs(); } }
+function showJobs(filter=""){
+  let list=document.getElementById('jobList'), homeList=document.getElementById('jobListHome');
+  let html=""; let filtered=jobs.filter(j=> (j.company+j.role).toLowerCase().includes(filter.toLowerCase()));
+  if(filtered.length==0) html="<p style='text-align:center;opacity:0.6'>No jobs found. Add one in Home!</p>";
+  filtered.forEach((job,i)=>{
+    let realIndex=jobs.indexOf(job);
+    html+=`<div class="job-card"><div><b>${job.company}</b><p>${job.role}</p></div><span class="badge ${job.status}">${job.status}</span><button onclick="deleteJob(${realIndex})" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-left:10px">X</button></div>`;
+  });
+  if(list) list.innerHTML=html; if(homeList) homeList.innerHTML=html;
+}
+function filterCat(cat){ showPage('findjobs'); showJobs(cat); }
+function globalSearch(){ let q=document.getElementById('globalSearch').value; showJobs(q); }
+function startQuiz(type){ alert(type+" Quiz Started da! \n\n1. What is DSA?\n2. Time complexity of array search?\n\nItha un backend la connect pannalam!"); showPage('career'); }
+function buildResume(){ let n=document.getElementById('rName').value, e=document.getElementById('rEdu').value, s=document.getElementById('rSkills').value; document.getElementById('resumeOut').innerHTML=`<hr><h3>${n}</h3><p>${e}</p><p><b>Skills:</b> ${s}</p><p style="color:green">Resume ready da! Download pannikalam!</p>`; }
+function register(){ localStorage.setItem("user", document.getElementById('regEmail').value); document.getElementById('regMsg').innerText="Registered da bro! Login pannu."; }
+function login(){ let u=localStorage.getItem("user"); if(u) { document.getElementById('loginMsg').innerText="Login success da! Welcome "+u; showPage('home'); } else { document.getElementById('loginMsg').innerText="First register pannu da!"; } }
+showJobs();
+</script>
+</body>
+</html>
